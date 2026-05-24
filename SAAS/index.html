@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAAS.COM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(135deg, #dce8fb, #e8d5f5, #fce8f3);
+            padding: 0.4em;
+            flex-direction: column;
+            gap: 1em;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            display: flex;
+            align-self: center;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 0.7em;
+            width: 100%;
+            background-color: azure;
+            flex-wrap: wrap;
+            gap: 0.5em;
+            padding: 0.4em 0.8em;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 0.5em;
+            font-family: sans-serif;
+            list-style: none;
+            gap: 0.4em;
+        }
+
+        .links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0.5em;
+            background-color: azure;
+            text-align: center;
+            list-style: none;
+            height: 2.5em;
+            min-width: 5em;
+            padding: 0 0.8em;
+            font-family: sans-serif;
+            transition: background-color 0.2s;
+        }
+
+        /* FIX: was `.links :hover` (child selector) → `.links:hover` */
+        .links:hover {
+            background-color: rgb(89, 148, 148);
+        }
+
+        /* FIX: link text was `color: azure` (invisible on white) → now #828282 */
+        .links a {
+            color: #828282;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .links:hover a {
+            color: white;
+        }
+
+        .nav-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 0.5em;
+            height: 2.4em;
+            min-width: 5em;
+            padding: 0 0.6em;
+            text-decoration: none;
+            font-size: 1.4em;
+            font-family: sans-serif;
+        }
+
+        .nav-logo a {
+            color: #828282;
+            text-decoration: none;
+        }
+
+        .searchbox {
+            display: flex;
+            justify-content: center;
+            background-color: rgb(222, 235, 235);
+            align-items: center;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 1.5em;
+            width: clamp(160px, 25vw, 320px);
+            height: 2.5em;     /* FIX: was 2.5vw — far too small on mobile */
+            font-size: 1rem;
+            font-family: sans-serif;
+            padding: 0 1em;
+            outline: none;
+        }
+
+        .searchbox:focus {
+            border-color: rgb(89, 148, 148);
+        }
+
+        a {
+            text-decoration: none;
+            color: #999;
+        }
+
+        /* ── HERO ── */
+        .herosec {
+            font-size: clamp(1.4em, 4vw, 3em);   /* responsive font */
+            font-family: 'Monoton', cursive;
+            padding: 0.4em;
+        }
+
+        .id1 { color: #828282; }
+        .id2 { color: rgb(221, 69, 13); }
+        .id3 { color: #828282; }
+
+        /* ── SUB-HEADING ── */
+        .writings {
+            font-family: sans-serif;
+            color: #828282;
+            padding: 1em;
+        }
+
+        /* ── FEATURE BOXES ── */
+        .febox {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;          /* FIX: wrap on small screens */
+            width: 100%;
+            justify-content: space-around;
+            gap: 0.8em;
+        }
+
+        .b1, .b2, .b3, .b4 {
+            display: flex;
+            border: 1px solid #d0d0d0;
+            box-sizing: border-box;
+            gap: 12px;
+            flex: 1 1 160px;          /* FIX: flex-grow so they share space; wraps when needed */
+            min-width: 140px;
+            flex-direction: column;
+            border-radius: 0.8em;
+            background-color: white;
+            text-align: center;       /* FIX: was `ceh1ter` typo */
+            color: #676767;
+            justify-content: center;
+            padding: 1em;
+        }
+
+        .b1 h1, .b2 h1, .b3 h1, .b4 h1 {
+            text-align: center;
+            font-weight: bold;
+            font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+        }
+
+        .b1 p, .b2 p, .b3 p, .b4 p {
+            font-size: clamp(0.8rem, 1.2vw, 1rem);
+            padding: 0.3em;
+        }
+
+        /* ── PRICING PLANS ── */
+        .plans {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;          /* FIX: cards stack on mobile */
+            gap: 0.8em;
+            margin: 0.4em;
+            padding: 0.4em;
+        }
+
+        .a, .b, .c {
+            border: 1px solid #d0d0d0;   /* FIX: `border: 1px solid linear-gradient(...)` is invalid */
+            border-radius: 0.8em;
+            display: flex;
+            text-align: center;
+            flex-direction: column;
+            color: #676767;
+            padding: 1em;
+            flex: 1 1 220px;              /* FIX: was fixed 30vw — now responsive */
+            min-width: 200px;
+            background-color: white;
+            gap: 0.4em;
+            align-items: center;
+        }
+
+        .a h1, .b h1, .c h1 {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            width: 100%;
+        }
+
+        /* Price row */
+        .price {
+            font-family: sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: rgb(89, 148, 148);
+        }
+
+        hr.divider {
+            border: none;
+            border-top: 1px solid #e0e0e0;
+            width: 100%;
+            margin: 0.2em 0;
+        }
+
+        p {
+            font-family: sans-serif;
+            font-size: 0.95rem;
+            padding: 0.4em;
+        }
+
+        /* ── BUTTON ── */
+        button {
+            background-color: rgb(89, 148, 148);
+            border: none;
+            color: white;
+            border-radius: 0.8em;
+            text-decoration: none;
+            padding: 0.6em 1.6em;    /* FIX: was `width: 5vw` — tiny on mobile */
+            min-width: 100px;
+            height: auto;
+            align-self: center;
+            font-family: sans-serif;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: auto;
+        }
+
+        /* FIX: was `button :hover` (child selector) → `button:hover` */
+        button:hover {
+            background-color: rgb(60, 120, 120);
+        }
+
+        /* ── FOOTER ── */
+        .footbox {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;          /* FIX: stacks on small screens */
+            border-radius: 0.8em;
+            background-color: white;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0.8em 1.2em;
+            gap: 1em;
+        }
+
+        .footbox h1 {
+            padding: 0.3em;
+            font-family: sans-serif;
+            color: #828282;
+        }
+
+        .box1 {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 1.2em;
+            padding: 0.5em;
+        }
+
+        .box1 a {
+            color: #828282;
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .box1 a:hover {
+            color: rgb(89, 148, 148);
+        }
+
+        /* ── RESPONSIVE BREAKPOINTS ── */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: center;
+            }
+
+            .searchbox {
+                width: 90%;
+            }
+
+            .herosec {
+                font-size: clamp(1.1em, 6vw, 2em);
+                padding: 0.3em;
+            }
+
+            .plans {
+                flex-direction: column;
+            }
+
+            .a, .b, .c {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .footbox {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .box1 {
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .links {
+                min-width: 4em;
+                padding: 0 0.5em;
+                font-size: 0.85rem;
+            }
+
+            .febox {
+                flex-direction: column;
+            }
+
+            .b1, .b2, .b3, .b4 {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="#">SAAS</a>
+        </div>
+        <input type="text" placeholder="Search the service" class="searchbox">
+        <ul class="nav-links">
+            <li class="links"><a href="#home">Home</a></li>
+            <li class="links"><a href="#about">About</a></li>
+            <li class="links"><a href="#services">Services</a></li>
+            <li class="links"><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div>
+        <div class="herosec id1"><h1>JUST SAAS IT.</h1></div>
+        <div class="herosec id2"><h1>FAST AS LIGHT.</h1></div>
+        <div class="herosec id3"><h1>SMOOTH AS BUTTER.</h1></div>
+    </div>
+
+    <div class="writings">
+        <h2>Just choose the right plan of your choice and you are ready to go.</h2>
+    </div>
+
+    <div class="febox">
+        <div class="b1">
+            <h1>FAST AND EFFICIENT 💡</h1>
+            <p>Work done on time, done by skilled developers.</p>
+        </div>
+        <div class="b2">
+            <h1>LESS BUGS 🪲</h1>
+            <p>Bugs checked and thoroughly tested site.</p>
+        </div>
+        <div class="b3">
+            <h1>POWERFUL SERVERS 💪</h1>
+            <p>Traffic handling and efficient servers.</p>
+        </div>
+        <div class="b4">
+            <h1>MODERN LOOK ✨</h1>
+            <p>Built with the modern look of your desire.</p>
+        </div>
+    </div>
+
+    <div class="plans">
+        <!-- FIX: replaced <ul> misuse for dividers/prices with semantic elements -->
+        <div class="starter a">
+            <h1>STARTER</h1>
+            <p class="price">$15 / Project</p>
+            <hr class="divider">
+            <p>ONE DEVELOPER</p>
+            <hr class="divider">
+            <p>CUSTOM HOSTING</p>
+            <hr class="divider">
+            <p>24/7 SUPPORT</p>
+            <hr class="divider">
+            <p>2-DAY FINISH</p>
+            <hr class="divider">
+            <p>FIRST MAINTENANCE FREE</p>
+            <button type="button">BUY NOW</button>
+        </div>
+
+        <div class="premium b">
+            <h1>PREMIUM</h1>
+            <p class="price">$35 / Project</p>
+            <hr class="divider">
+            <p>THREE DEVELOPERS</p>
+            <hr class="divider">
+            <p>FREE DOMAIN</p>
+            <hr class="divider">
+            <p>CUSTOM HOSTING</p>
+            <hr class="divider">
+            <p>2-DAY FINISH</p>
+            <hr class="divider">
+            <p>FREE PAYMENT PROVIDER</p>
+            <button type="button">BUY NOW</button>
+        </div>
+
+        <div class="custom c">
+            <h1>CUSTOM</h1>
+            <p class="price">As Per Work</p>
+            <hr class="divider">
+            <p>ALL FEATURES OF PREMIUM</p>
+            <hr class="divider">
+            <p>DELIVERY AS PER YOUR WORK</p>
+            <hr class="divider">
+            <p>CUSTOM BUILD ANY PROJECT</p>
+            <hr class="divider">
+            <p>ADD ANY FEATURE</p>
+            <hr class="divider">
+            <p>FLEXIBLE BILLING</p>
+            <button type="button">BUY NOW</button>
+        </div>
+    </div>
+
+    <div class="writings">
+        <h1>WE SHAPE YOUR FUTURE SO YOU</h1>
+        <h1>GROW WITH US.</h1>
+    </div>
+
+    <div class="footbox">
+        <h1>SAAS</h1>
+        <div class="box1">
+            <a href="#">Contacts</a>
+            <a href="#">Service</a>
+            <a href="#">Customer Care</a>
+            <a href="#">© 2026 – All Rights Reserved</a>
+        </div>
+    </div>
+</body>
+</html>
